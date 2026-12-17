@@ -10,6 +10,7 @@ keywords = ["bignum", "break-infinity", "game", "incremental", "idle"]
 categories = ["mathematics", "game-development"]
 
 [dependencies]
+thiserror = "2.0.21"
 
 [lints.rust]
 unsafe_code = "forbid"
