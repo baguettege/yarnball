@@ -1,0 +1,21 @@
+[package]
+name = "yarnball"
+version = "0.1.0"
+edition = "2024"
+description = "A floating-point number type with a huge exponent range for incremental games"
+license = "MIT"
+repository = "https://github.com/baguettege/yarnball"
+readme = "README.md"
+keywords = ["bignum", "break-infinity", "game", "incremental", "idle"]
+categories = ["mathematics", "game-development"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
