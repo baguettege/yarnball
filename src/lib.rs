@@ -131,3 +131,57 @@ impl Default for Yarnball {
         Self::ZERO
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Yarnball;
+    use std::panic::catch_unwind;
+
+    #[test]
+    fn zero_is_canonical() {
+        assert_eq!(Yarnball::new(-0.0, 0), Yarnball::ZERO);
+        assert_eq!(Yarnball::normalize(0.0, 100), Some(Yarnball::ZERO));
+    }
+
+    #[test]
+    fn rejects_non_finite() {
+        for value in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            assert!(
+                catch_unwind(|| Yarnball::new(value, 0)).is_err(),
+                "`new` should not accept {value}",
+            );
+            assert!(
+                catch_unwind(|| Yarnball::normalize(value, 0)).is_err(),
+                "`normalize` should not accept {value}",
+            );
+            assert!(
+                catch_unwind(|| Yarnball::from_f64(value)).is_err(),
+                "`from_f64` should not accept {value}",
+            );
+        }
+    }
+
+    #[test]
+    #[should_panic = "expected absolute value of significand in `1.0..10.0`"]
+    fn new_rejects_between_zero_and_one() {
+        let _ = Yarnball::new(0.5, 0);
+    }
+
+    #[test]
+    #[should_panic = "expected absolute value of significand in `1.0..10.0`"]
+    fn new_rejects_ten() {
+        let _ = Yarnball::new(10.0, 0);
+    }
+
+    #[test]
+    #[should_panic = "expected zero exponent with zero significand"]
+    fn new_rejects_zero_significand_and_nonzero_exponent() {
+        let _ = Yarnball::new(0.0, 1);
+    }
+
+    #[test]
+    fn normalize_exponent_out_of_range_is_none() {
+        assert_eq!(Yarnball::normalize(10.0, i64::MAX), None);
+        assert_eq!(Yarnball::normalize(0.1, i64::MIN), None);
+    }
+}
