@@ -8,6 +8,20 @@ mod cmp;
 /// 
 /// Precision is limited to that of an [`f64`], and NaN and infinity
 /// cannot be represented.
+/// 
+/// # Examples
+/// 
+/// ```
+/// use yarnball::Yarnball;
+/// 
+/// let small = Yarnball::from_f64(1_234.0);
+/// assert_eq!(small.significand(), 1.234);
+/// assert_eq!(small.exponent(), 3);
+/// 
+/// // Values can go far beyond `f64::MAX`.
+/// let huge = Yarnball::new(1.234, 1_000_000);
+/// assert!(huge > small);
+/// ```
 #[derive(Debug, Clone, Copy)]
 pub struct Yarnball {
     significand: f64,
@@ -89,6 +103,15 @@ impl Yarnball {
     /// # Panics
     /// 
     /// Panics if `significand` is not finite.
+    /// 
+    /// # Examples
+    /// 
+    /// ```
+    /// use yarnball::Yarnball;
+    /// 
+    /// assert_eq!(Yarnball::normalize(115.0, 2), Some(Yarnball::new(1.15, 4)));
+    /// assert_eq!(Yarnball::normalize(10.0, i64::MAX), None);
+    /// ```
     #[must_use]
     #[track_caller]
     pub fn normalize(mut significand: f64, mut exponent: i64) -> Option<Self> {
