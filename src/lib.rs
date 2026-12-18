@@ -1,5 +1,7 @@
 //! A floating-point number type with a huge exponent range for incremental games.
 
+mod cmp;
+
 /// A floating-point number stored as `significand × 10^exponent`.
 /// 
 /// Either both parts are zero, or `1.0 <= |significand| < 10.0`.
